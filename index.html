@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حجز دورة الكيمياء والعلوم المتكاملة 2027 - د. أحمد عماد</title>
+<meta name="theme-color" content="#0b2447">
+<link rel="icon" href="favicon.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{--navy:#0b2447;--navy2:#13356b;--ink:#0f1c33;--mut:#5d6b82;--line:#e2e8f0;--bg:#f2f5fa;--card:#fff;--fld:#f7f9fc;--acc:#0f8f6e;--acc2:#0a7459;--soft:#e7f5f0;--err:#d13b3b;--warn:#b7791f;--ring:rgba(36,87,214,.22);--blue:#2457d6;--shadow:0 1px 2px rgba(15,28,51,.05),0 24px 48px -24px rgba(15,28,51,.28)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo',system-ui,Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit}
+.shell{max-width:680px;margin:0 auto;padding:0 14px}
+
+/* header */
+.top{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 74px}
+.brand{display:flex;align-items:center;gap:12px}
+.avatar{position:relative;flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.avatar .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:none}
+.avatar.hasimg .pic{display:block}
+.avatar.hasimg .ini{display:none}
+.brand b{display:block;font-weight:800;font-size:1.02rem;line-height:1.3}
+.brand small{opacity:.78;font-size:.78rem}
+.secure{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.secure i{width:7px;height:7px;border-radius:50%;background:#4ade80}
+.top h1{font-size:1.8rem;font-weight:800;line-height:1.3;margin-top:22px}
+.top h1 span{color:#7ee0c0}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:.82rem;font-weight:600;opacity:.92}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust svg,.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.main{margin-top:-50px;padding-bottom:36px}
+
+/* congrats */
+.congrats{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:12px 46px 12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);font-size:.88rem;font-weight:600;animation:rise .6s both,bob 6s ease-in-out .7s infinite}
+.congrats .ce{font-size:1.6rem;line-height:1;animation:wig 2.6s ease-in-out infinite;transform-origin:50% 80%}
+.congrats b{display:block;color:var(--acc);font-size:.98rem;font-weight:800}
+.congrats .cx{position:absolute;inset-inline-end:9px;top:9px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:1.2rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.congrats .cx:hover{background:var(--line)}
+.congrats.out{animation:gone .3s forwards}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(0)}}
+@keyframes gone{to{opacity:0;transform:scale(.92) translateY(-8px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);animation:rise .6s .05s backwards}
+.view{display:none}.view.on{display:block}
+.stepper{display:flex;align-items:flex-start;padding:22px 22px 0;position:relative}
+.stepper::before{content:"";position:absolute;top:36px;inset-inline:48px;height:2px;background:var(--line)}
+.stepper .fill{position:absolute;top:36px;inset-inline-start:48px;height:2px;width:0;background:var(--acc);transition:width .4s}
+.st{flex:1;text-align:center;position:relative;z-index:1}
+.st i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:var(--card);border:2px solid var(--line);color:var(--mut);font-style:normal;font-weight:800;font-size:.82rem;transition:all .25s}
+.st span{font-size:.7rem;font-weight:700;color:var(--mut)}
+.st.cur i{border-color:var(--navy);color:var(--navy);box-shadow:0 0 0 4px rgba(11,36,71,.1)}
+.st.cur span{color:var(--navy)}
+.st.on i{background:var(--acc);border-color:var(--acc);color:#fff}
+.st.on i::before{content:"✓"}
+.st.on i b{display:none}
+form,.pad{padding:8px 24px 26px}
+.step{display:none;gap:18px;padding-top:14px}
+.step.on{display:grid;animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{font-size:1.3rem;font-weight:800;line-height:1.35}
+.sub{color:var(--mut);font-size:.88rem;margin-top:-12px}
+label,.lbl{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
+.lbl small,label small{font-weight:600;font-size:.76rem;color:var(--mut)}
+.fw{position:relative}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--fld);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+textarea{resize:vertical;min-height:84px}
+input::placeholder,textarea::placeholder{color:#97a3b6}
+input:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px var(--ring)}
+.fw .ok{position:absolute;inset-inline-start:13px;top:50%;translate:0 -50%;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:.7rem;font-weight:900;opacity:0;transition:opacity .2s;pointer-events:none}
+.fw.good .ok{opacity:1}
+.fw.good input{border-color:var(--acc)}
+.bad{border-color:var(--err)!important}
+.msg{color:var(--err);font-size:.8rem;font-weight:700;margin-top:5px}
+.msg:empty{display:none}
+.hint{font-size:.8rem;font-weight:600;color:var(--mut);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{margin:0;cursor:pointer;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:.93rem;flex:1 1 auto;text-align:center;user-select:none;transition:all .15s}
+.chips label:hover{border-color:var(--navy)}
+.chips label small{display:block;font-size:.72rem;font-weight:600;opacity:.7}
+.chips input:checked+label{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips input:focus-visible+label{box-shadow:0 0 0 4px var(--ring)}
+.chips input:disabled+label{opacity:.35;cursor:not-allowed;pointer-events:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cb input{padding-inline-start:42px;padding-inline-end:40px}
+.cb .arrow{position:absolute;inset-inline-end:6px;top:50%;translate:0 -50%;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--mut);cursor:pointer;transition:transform .2s}
+.cb.open .arrow{transform:translateY(-50%) rotate(180deg)}
+.cb-list{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:8;max-height:230px;overflow-y:auto;overscroll-behavior:contain;list-style:none;padding:6px;background:#fff;border:1.5px solid var(--blue);border-radius:14px;box-shadow:0 18px 40px -12px rgba(15,28,51,.35);display:none}
+.cb.open .cb-list{display:block}
+.cb-list li{padding:10px 13px;border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer;display:flex;justify-content:space-between}
+.cb-list li.act{background:var(--fld);color:var(--blue)}
+.cb-list li.sel{background:var(--navy);color:#fff}
+.cb-list li.sel::after{content:"✓"}
+.cb-list li.none{color:var(--mut);cursor:default;justify-content:center}
+.cb-list mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
+
+/* upload */
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:26px 14px;border:2px dashed #b9c5d8;border-radius:16px;background:var(--fld);cursor:pointer;transition:border-color .2s,background .2s;position:relative;overflow:hidden}
+.drop:hover,.drop:focus-within{border-color:var(--blue);background:#f0f5ff}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .ico{width:34px;height:34px;color:var(--navy)}
+.drop b{font-size:.98rem}
+.drop span{font-size:.8rem;color:var(--mut)}
+.prev{display:none;align-items:center;gap:14px;padding:12px;border:1.5px solid var(--acc);border-radius:16px;background:var(--soft)}
+.prev.on{display:flex}
+.prev img{width:96px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.prev b{font-size:.92rem;display:block}
+.prev button{background:none;border:0;color:var(--blue);font-weight:700;font-size:.82rem;cursor:pointer;padding:0}
+.note{display:flex;gap:10px;align-items:flex-start;background:#f3f7ff;border:1px solid #dbe6fb;border-radius:12px;padding:10px 13px;font-size:.8rem;font-weight:600;color:#33476b}
+.note svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--blue)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;font-weight:600;cursor:pointer;margin:0}
+.agree input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+
+/* summary */
+.sum{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sum .r{display:flex;justify-content:space-between;gap:12px;padding:11px 15px;border-bottom:1px solid var(--line);font-size:.9rem}
+.sum .r:last-child{border:0}
+.sum .r span{color:var(--mut)}
+.sum .r b{text-align:left;font-weight:700;word-break:break-word}
+
+/* nav */
+.nav{display:flex;gap:10px;margin-top:22px}
+.btn{font-weight:800;border:0;cursor:pointer;border-radius:13px;padding:14px 22px;transition:transform .12s,filter .2s,background .2s;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.65;cursor:wait}
+.btn:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.pri{flex:1;background:var(--navy);color:#fff;font-size:1.02rem}
+.pri:hover{background:var(--navy2)}
+.ok-btn{background:var(--acc);color:#fff}
+.ok-btn:hover{background:var(--acc2)}
+.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.ghost:hover{background:var(--fld)}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* done */
+.done{text-align:center}
+.tick{width:74px;height:74px;margin:6px auto 6px}
+.tick circle{fill:var(--soft);stroke:var(--acc);stroke-width:3}
+.tick path{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.idbox{margin:14px auto 4px;display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:12px 26px;border:2px dashed var(--acc);border-radius:16px;background:var(--soft)}
+.idbox small{font-weight:700;color:var(--mut);font-size:.78rem}
+.idbox code{font:800 1.9rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:3px;direction:ltr;color:var(--navy)}
+.copy{background:none;border:0;color:var(--blue);font-weight:700;font-size:.8rem;cursor:pointer}
+.demo{margin-top:12px;padding:10px 13px;border-radius:12px;background:#fff7e6;border:1px solid #f3d38a;color:#7a5200;font-size:.82rem;font-weight:700}
+.dgrid{display:flex;gap:16px;align-items:center;text-align:start;margin:16px 0}
+.dgrid .sum{flex:1}
+.qr{flex:none;width:118px;height:118px;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff}
+.qr img{width:100%;height:100%;display:block}
+.acts{display:grid;gap:10px;margin-top:6px}
+.tips{text-align:start;margin-top:16px;font-size:.84rem;font-weight:600;color:var(--mut);padding-inline-start:18px}
+.tips li{margin-bottom:3px}
+
+/* verify */
+.vres{margin-top:16px}
+.vbox{border-radius:16px;padding:16px;border:1.5px solid}
+.vbox.good{background:var(--soft);border-color:var(--acc)}
+.vbox.bad2{background:#fdeeee;border-color:#f0b4b4}
+.vbox.wait{background:var(--fld);border-color:var(--line);color:var(--mut);font-weight:700;text-align:center}
+.vhead{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;margin-bottom:10px}
+.vbox.good .vhead{color:var(--acc2)}
+.vbox.bad2 .vhead{color:var(--err)}
+.staff{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.staff summary{font-weight:800;cursor:pointer;font-size:.92rem}
+.staff .row{display:flex;gap:8px;margin-top:10px}
+.staff .row input{flex:1}
+
+.foot{text-align:center;color:var(--mut);font-size:.78rem;font-weight:600;padding:6px 0 28px}
+.foot button{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;font-size:.78rem}
+@media(max-width:520px){.two{grid-template-columns:1fr}.top h1{font-size:1.45rem}form,.pad{padding-inline:18px}.stepper{padding-inline:12px}.stepper::before{inset-inline:34px}.stepper .fill{inset-inline-start:34px}.st span{font-size:.64rem}.dgrid{flex-direction:column-reverse}.secure{display:none}}
+
+/* PDF stage (off-screen, also used for print fallback) */
+#pdfStage{position:fixed;left:-10000px;top:0;width:794px;height:1123px;background:#fff;direction:rtl;font-family:'Cairo',sans-serif;color:#0f1c33;display:flex;flex-direction:column}
+.p-head{background:linear-gradient(160deg,#0b2447,#13356b);color:#fff;padding:44px 52px 40px;display:flex;justify-content:space-between;align-items:flex-end}
+.p-head .b1{font-size:30px;font-weight:800;line-height:1.3}
+.p-head .b2{font-size:16px;opacity:.8;font-weight:600}
+.p-head .t{text-align:left;font-size:22px;font-weight:800;color:#7ee0c0;line-height:1.4}
+.p-head .t small{display:block;color:#fff;opacity:.75;font-size:14px;font-weight:600}
+.p-body{padding:40px 52px;flex:1;display:flex;flex-direction:column;gap:26px}
+.p-id{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 28px;border:3px dashed #0f8f6e;border-radius:22px;background:#e7f5f0}
+.p-id small{font-size:15px;font-weight:700;color:#5d6b82;display:block}
+.p-id code{display:block;font:800 46px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:5px;direction:ltr;color:#0b2447}
+.p-id img{width:150px;height:150px;background:#fff;padding:8px;border-radius:12px;border:1px solid #e2e8f0}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid #e2e8f0;border-radius:18px;overflow:hidden}
+.p-grid div{padding:16px 22px;border-bottom:1.5px solid #e2e8f0}
+.p-grid div:nth-child(odd){border-inline-start:1.5px solid #e2e8f0}
+.p-grid div.full{grid-column:1/-1;border-inline-start:0}
+.p-grid small{display:block;font-size:14px;color:#5d6b82;font-weight:700}
+.p-grid b{display:block;font-size:22px;font-weight:800;line-height:1.5}
+.p-st{display:flex;align-items:center;gap:22px}
+.stamp{border:4px solid #0f8f6e;color:#0f8f6e;border-radius:14px;padding:6px 24px;font-weight:800;font-size:28px;transform:rotate(-5deg)}
+.stamp.demo2{border-color:#b7791f;color:#b7791f}
+.p-st span{font-size:15px;font-weight:600;color:#5d6b82}
+.p-notes{font-size:16px;font-weight:600;line-height:1.9;color:#33476b;padding-inline-start:24px;margin:0}
+.p-foot{padding:18px 52px;background:#f2f5fa;font-size:13px;color:#5d6b82;font-weight:600;display:flex;justify-content:space-between;direction:rtl}
+.p-foot span:last-child{direction:ltr}
+@media print{body.printing>*:not(#pdfStage){display:none!important}body.printing{background:#fff}body.printing #pdfStage{position:static;left:auto;margin:0 auto}@page{size:A4;margin:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell">
+    <div class="brand">
+      <div class="avatar" id="tile"><img class="pic" id="pic" src="doctor.jpg" alt="د. أحمد عماد" decoding="async"><span class="ini" aria-hidden="true">أ</span></div>
+      <div><b>د. أحمد عماد</b><small>كيمياء وعلوم متكاملة · ثانوي عام وأزهر</small></div>
+      <div class="secure"><i></i>حجز آمن</div>
+    </div>
+    <h1>احجز مكانك في دورة <span>2027</span></h1>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>أقل من دقيقتين</span>
+      <span><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>تذكرة PDF برقم حجز خاص</span>
+      <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>بياناتك محمية</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell main">
+  <div class="congrats" id="congrats" role="status">
+    <span class="ce" aria-hidden="true">🎉</span>
+    <div><b>مبروك للدفعة الجديدة 2027!</b>بداية موفقة ورحلة نجاح معانا في الكيمياء والعلوم المتكاملة</div>
+    <button type="button" class="cx" id="congratsX" aria-label="إغلاق رسالة التهنئة">×</button>
+  </div>
+
+  <!-- ===== الحجز ===== -->
+  <section class="card view on" id="vForm">
+    <div class="stepper" id="stepper" aria-label="خطوات الحجز">
+      <div class="fill" id="fill"></div>
+      <div class="st cur"><i><b>1</b></i><span>بياناتك</span></div>
+      <div class="st"><i><b>2</b></i><span>الحجز</span></div>
+      <div class="st"><i><b>3</b></i><span>التواصل</span></div>
+      <div class="st"><i><b>4</b></i><span>الهوية</span></div>
+      <div class="st"><i><b>5</b></i><span>التأكيد</span></div>
+    </div>
+    <form id="form" novalidate>
+      <section class="step on">
+        <h2>بياناتك الدراسية</h2>
+        <p class="sub">اكتب اسمك زي ما هيظهر في التذكرة.</p>
+        <div>
+          <label for="fullName">الاسم الكامل (بالعربي)</label>
+          <div class="fw"><input type="text" id="fullName" autocomplete="name" lang="ar" placeholder="اكتب اسمك ثلاثيًا"><span class="ok">✓</span></div>
+          <div class="msg" id="e-fullName"></div>
+        </div>
+        <div><span class="lbl">المادة</span><div class="chips" id="subChips"></div><div class="msg" id="e-sub"></div></div>
+        <div><span class="lbl">السنة الدراسية</span><div class="chips" id="yearChips"></div><div class="hint" id="yearHint"></div><div class="msg" id="e-year"></div></div>
+        <div><span class="lbl">نوع التعليم</span><div class="chips" id="eduChips"></div><div class="msg" id="e-edu"></div></div>
+      </section>
+
+      <section class="step">
+        <h2>هتحضر إزاي؟</h2>
+        <p class="sub">التذكرة بتتعمل حسب نوع الحجز.</p>
+        <div class="chips" id="bkChips"></div>
+        <div id="locBox"><span class="lbl">اختر السنتر</span><div class="chips" id="locChips"></div><div class="msg" id="e-loc"></div></div>
+      </section>
+
+      <section class="step">
+        <h2>بيانات التواصل</h2>
+        <div class="two">
+          <div><label for="ph">رقم هاتفك</label><div class="fw"><input type="tel" id="ph" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx" dir="ltr" autocomplete="tel" style="text-align:right;padding-inline-start:42px"><span class="ok">✓</span></div><div class="msg" id="e-ph"></div></div>
+          <div><label for="pp">رقم ولي الأمر</label><div class="fw"><input type="tel" id="pp" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right;padding-inline-start:42px"><span class="ok">✓</span></div><div class="msg" id="e-pp"></div></div>
+        </div>
+        <div>
+          <label for="gov">المحافظة</label>
+          <div class="fw cb" id="cb">
+            <input type="text" id="gov" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="govList" autocomplete="off" placeholder="ابحث أو اختر محافظتك">
+            <span class="ok">✓</span>
+            <button type="button" class="arrow" id="govArrow" tabindex="-1" aria-label="عرض المحافظات">▾</button>
+            <ul class="cb-list" id="govList" role="listbox"></ul>
+          </div>
+          <div class="msg" id="e-gov"></div>
+        </div>
+        <div><label for="addr">تفاصيل العنوان <small>(اختياري)</small></label><textarea id="addr" placeholder="المدينة / الحي / الشارع"></textarea></div>
+      </section>
+
+      <section class="step">
+        <h2>التحقق من الهوية</h2>
+        <p class="sub">صورة واضحة للوش الأمامي من بطاقة الرقم القومي.</p>
+        <label class="drop" id="drop"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>اضغط لالتقاط أو اختيار الصورة</b><span>JPG أو PNG · هتتضغط تلقائيًا قبل الرفع</span><input type="file" id="idFile" accept="image/*"></label>
+        <div class="prev" id="prev"><img id="prevImg" alt="معاينة صورة البطاقة"><div><b>تم اختيار الصورة ✓</b><button type="button" id="rePick">تغيير الصورة</button></div></div>
+        <div class="msg" id="e-photo"></div>
+        <div class="note"><svg viewBox="0 0 24 24" class="ico"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>الصورة بتتحفظ بشكل خاص للتأكد من هويتك فقط، ومش بتظهر في التذكرة ولا بيشوفها غير المسؤول عن الحجز.</span></div>
+      </section>
+
+      <section class="step">
+        <h2>راجع بياناتك وأكّد</h2>
+        <div class="sum" id="sum"></div>
+        <label class="agree"><input type="checkbox" id="agree"><span>أقرّ بصحة البيانات، وأوافق على استخدامها وصورة البطاقة للتحقق من الحجز فقط.</span></label>
+        <div class="msg" id="e-submit" role="alert"></div>
+      </section>
+
+      <div class="nav">
+        <button type="button" class="btn ghost" id="back" hidden>رجوع</button>
+        <button type="button" class="btn pri" id="next">التالي</button>
+        <button type="submit" class="btn pri ok-btn" id="send" style="display:none"><span id="sendTxt">تأكيد الحجز وإصدار التذكرة</span></button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== تم الحجز ===== -->
+  <section class="card view" id="vDone"><div class="pad done" id="doneBox"></div></section>
+
+  <!-- ===== التحقق ===== -->
+  <section class="card view" id="vVerify">
+    <div class="pad">
+      <h2 style="margin-top:14px">التحقق من حجز</h2>
+      <p class="sub" style="margin-top:4px">اكتب رقم الحجز المكتوب في التذكرة، أو امسح الـ QR.</p>
+      <div class="two" style="grid-template-columns:1fr auto;margin-top:14px">
+        <input type="text" id="vid" dir="ltr" style="text-align:center;font-weight:800;letter-spacing:2px" placeholder="CH27-XXXXXX" maxlength="11" autocapitalize="characters" autocomplete="off" aria-label="رقم الحجز">
+        <button type="button" class="btn pri" id="vgo" style="flex:none">تحقق</button>
+      </div>
+      <div class="vres" id="vres" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="foot" id="foot"><button type="button" id="goVerify">التحقق من حجز</button> · <button type="button" id="goLast" hidden>عرض آخر تذكرة</button></div>
+</div>
+
+<div id="pdfStage" aria-hidden="true"></div>
+
+<script>
+(function(){
+  // ======== الإعدادات ========
+  var CFG={
+    API:"https://script.google.com/macros/s/AKfycbxK0JFeoRCUEAJpGv2oUIW0HhNIkC66YJNNmJGmrpbMws1LpMIfbcdIF2P_H67ui2aJ1g/exec",              // رابط Google Apps Script (Web app) — لازم تحطه عشان الحجز يتأكد فعلًا
+    PREFIX:"CH27",       // بادئة رقم الحجز
+    WA:"201131313257",   // رقم واتساب للمشاركة
+    TTL:6*60*60*1000     // صلاحية المسودة
+  };
+  var DEMO=!CFG.API;
+  var $=function(i){return document.getElementById(i)};
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function buzz(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
+  function norm(t){return String(t).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim().toLowerCase()}
+  function digits(x){return x.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/\D/g,'')}
+
+  // ======== رقم الحجز (عشوائي + حرف تحقق) ========
+  var AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  function chk(s){var t=0;for(var i=0;i<s.length;i++)t+=(AL.indexOf(s[i])+1)*(i+3);return AL[t%32]}
+  function makeId(){var b=new Uint8Array(5),s='';crypto.getRandomValues(b);for(var i=0;i<5;i++)s+=AL[b[i]%32];return CFG.PREFIX+'-'+s+chk(s)}
+  function validId(id){var m=new RegExp('^'+CFG.PREFIX+'-([2-9A-HJ-NP-Z]{5})([2-9A-HJ-NP-Z])$').exec(id);return !!m&&chk(m[1])===m[2]}
+  function uuid(){var b=new Uint8Array(12),s='';crypto.getRandomValues(b);b.forEach(function(x){s+=('0'+x.toString(16)).slice(-2)});return s}
+
+  // ======== الشاشات ========
+  function view(id){['vForm','vDone','vVerify'].forEach(function(v){$(v).classList.toggle('on',v===id)});window.scrollTo({top:0,behavior:'smooth'})}
+  var pic=$('pic'),tile=$('tile');
+  pic.onload=function(){tile.classList.add('hasimg')};pic.onerror=function(){tile.classList.remove('hasimg')};
+  if(pic.complete&&pic.naturalWidth)tile.classList.add('hasimg');
+  $('congratsX').onclick=function(){var c=$('congrats');buzz(8);c.classList.add('out');setTimeout(function(){c.remove()},300)};
+
+  // ======== الاختيارات ========
+  function chips(id,name,list){
+    $(id).innerHTML=list.map(function(o,i){var v=typeof o==='string'?o:o.v,l=typeof o==='string'?o:o.v,s=typeof o==='string'?'':(o.s||'');
+      return '<input type="radio" name="'+name+'" id="'+name+i+'" value="'+esc(v)+'"><label for="'+name+i+'">'+esc(l)+(s?'<small>'+esc(s)+'</small>':'')+'</label>'}).join('');
+  }
+  chips('subChips','sub',['الكيمياء','العلوم المتكاملة']);
+  chips('yearChips','year',[{v:'الصف الأول الثانوي',s:'أولى ثانوي'},{v:'الصف الثاني الثانوي',s:'تانية ثانوي'},{v:'الصف الثالث الثانوي',s:'ثانوية عامة'}]);
+  chips('eduChips','edu',['أزهر','عام بكالوريا','أزهر بكالوريا']);
+  chips('bkChips','bk',[{v:'سنتر',s:'حضور في المكان'},{v:'اونلاين',s:'من البيت'}]);
+  chips('locChips','loc',['الشبانات','العلاقمة','غزالة','البلد']);
+  $('bk0').checked=true;
+  function val(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
+  function applySub(){
+    var s=val('sub'),ys=document.querySelectorAll('input[name="year"]'),h=$('yearHint');
+    ys.forEach(function(r,i){var allow=s==='العلوم المتكاملة'?i===0:s==='الكيمياء'?i>0:false;r.disabled=!allow;if(!allow)r.checked=false});
+    if(s==='العلوم المتكاملة')ys[0].checked=true;
+    h.textContent=s==='العلوم المتكاملة'?'العلوم المتكاملة خاصة بالصف الأول الثانوي فقط.':s==='الكيمياء'?'الكيمياء للصف الثاني والثالث الثانوي.':'اختر المادة الأول وهتتحدد السنة المناسبة.';
+  }
+  document.querySelectorAll('input[name="sub"]').forEach(function(r){r.addEventListener('change',function(){applySub();err('year','','x')})});
+  applySub();
+  var online=false;
+  function bk(){online=val('bk')==='اونلاين';$('locBox').style.display=online?'none':'block'}
+  document.querySelectorAll('input[name=bk]').forEach(function(r){r.onchange=function(){bk();save()}});bk();
+  document.querySelectorAll('.chips input').forEach(function(r){r.addEventListener('change',function(){buzz(8)})});
+
+  // ======== الاسم (عربي فقط) ========
+  var NAME_BAD=/[^\u0621-\u063A\u0641-\u064A\u064B-\u0652\u0671\s]/g,NAME_TEST=/[^\u0621-\u063A\u0641-\u064A\u064B-\u0652\u0671\s]/;
+  function greet(){var w=$('fullName').value.trim().split(/\s+/);$('fullName').parentNode.classList.toggle('good',w.length>=2&&w[1].length>0)}
+  $('fullName').addEventListener('input',function(){
+    var v=this.value,c=v.replace(NAME_BAD,'').replace(/^\s+/,'').replace(/\s{2,}/g,' ');
+    if(c!==v){this.value=c;err('fullName','اكتب الاسم بالحروف العربية فقط.');buzz(10)}
+    else if($('e-fullName').textContent.indexOf('العربية')>-1)err('fullName','');
+    greet();
+  });
+
+  // ======== الهاتف ========
+  var phRe=/^01[0-9]{9}$/;
+  function mark(id){$(id).parentNode.classList.toggle('good',phRe.test($(id).value))}
+  ['ph','pp'].forEach(function(id){$(id).addEventListener('input',function(){this.value=digits(this.value).slice(0,11);mark(id)})});
+
+  // ======== المحافظات ========
+  var GOVS=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','البحيرة','الغربية','المنوفية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
+  var govVal='',hiIdx=-1,shown=[],gIn=$('gov'),gBox=$('cb'),gList=$('govList');
+  function lit(name,q){if(!q)return esc(name);var n=norm(name),k=n.indexOf(q);if(k<0||n.length!==name.length)return esc(name);return esc(name.slice(0,k))+'<mark>'+esc(name.slice(k,k+q.length))+'</mark>'+esc(name.slice(k+q.length))}
+  function setHi(i,sc){var it=gList.querySelectorAll('li[data-i]');it.forEach(function(l){l.classList.remove('act')});hiIdx=i;if(i>-1&&it[i]){it[i].classList.add('act');gIn.setAttribute('aria-activedescendant',it[i].id);if(sc)it[i].scrollIntoView({block:'nearest'})}else gIn.removeAttribute('aria-activedescendant')}
+  function renderGov(q){
+    var nq=norm(q||'');shown=GOVS.filter(function(g){return !nq||norm(g).indexOf(nq)>-1});
+    if(!shown.length){gList.innerHTML='<li class="none">مفيش محافظة بالاسم ده</li>';hiIdx=-1;return}
+    gList.innerHTML=shown.map(function(g,i){return '<li role="option" id="gv'+i+'" data-i="'+i+'"'+(g===govVal?' class="sel" aria-selected="true"':'')+'><span>'+lit(g,nq)+'</span></li>'}).join('');
+    var si=shown.indexOf(govVal);setHi(nq?0:(si>-1?si:-1),true);
+  }
+  function openGov(q){renderGov(q);gBox.classList.add('open');gIn.setAttribute('aria-expanded','true')}
+  function closeGov(){gBox.classList.remove('open');gIn.setAttribute('aria-expanded','false')}
+  function setGood(){gBox.classList.toggle('good',!!govVal)}
+  function pick(v){govVal=v;gIn.value=v;setGood();closeGov();$('e-gov').textContent='';gIn.classList.remove('bad');buzz(8);save()}
+  gIn.addEventListener('focus',function(){openGov('');setTimeout(function(){gIn.select()},0)});
+  gIn.addEventListener('click',function(){if(!gBox.classList.contains('open'))openGov('')});
+  gIn.addEventListener('input',function(){govVal='';setGood();openGov(gIn.value)});
+  gIn.addEventListener('keydown',function(e){
+    var open=gBox.classList.contains('open');
+    if(e.key==='ArrowDown'){e.preventDefault();if(!open)openGov(govVal?'':gIn.value);else if(shown.length)setHi((hiIdx+1)%shown.length,true)}
+    else if(e.key==='ArrowUp'){e.preventDefault();if(open&&shown.length)setHi((hiIdx-1+shown.length)%shown.length,true)}
+    else if(e.key==='Enter'){e.preventDefault();if(open&&shown.length)pick(shown[hiIdx>-1?hiIdx:0])}
+    else if(e.key==='Escape'){if(open){e.stopPropagation();closeGov()}}
+    else if(e.key==='Tab'){closeGov()}
+  });
+  gIn.addEventListener('blur',function(){setTimeout(function(){
+    if(!govVal){var nq=norm(gIn.value);if(nq){var m=GOVS.filter(function(g){return norm(g)===nq});if(!m.length){var p=GOVS.filter(function(g){return norm(g).indexOf(nq)>-1});if(p.length===1)m=p}if(m.length)pick(m[0])}}
+    closeGov()},120)});
+  gList.addEventListener('mousedown',function(e){e.preventDefault();var li=e.target.closest('li[data-i]');if(li)pick(shown[+li.dataset.i])});
+  gList.addEventListener('mousemove',function(e){var li=e.target.closest('li[data-i]');if(li&&+li.dataset.i!==hiIdx)setHi(+li.dataset.i,false)});
+  $('govArrow').addEventListener('mousedown',function(e){e.preventDefault();if(gBox.classList.contains('open'))closeGov();else{gIn.focus();openGov('')}});
+  document.addEventListener('mousedown',function(e){if(!gBox.contains(e.target))closeGov()});
+  document.addEventListener('touchstart',function(e){if(!gBox.contains(e.target))closeGov()},{passive:true});
+
+  // ======== صورة البطاقة (ضغط في المتصفح، بدون تخزين محلي) ========
+  var photo=null;
+  function compress(file){
+    return new Promise(function(res,rej){
+      var fr=new FileReader();
+      fr.onerror=function(){rej(new Error('read'))};
+      fr.onload=function(){
+        var im=new Image();
+        im.onerror=function(){rej(new Error('img'))};
+        im.onload=function(){
+          var M=1600,r=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*r),h=Math.round(im.height*r);
+          var c=document.createElement('canvas');c.width=w;c.height=h;
+          var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+          var q=.8,out=c.toDataURL('image/jpeg',q);
+          while(out.length>700000&&q>.4){q-=.1;out=c.toDataURL('image/jpeg',q)}
+          res(out);
+        };
+        im.src=fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  $('idFile').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    if(!/^image\//.test(f.type)){setPhoto(null,'الملف لازم يكون صورة.');return}
+    if(f.size>20*1024*1024){setPhoto(null,'الصورة كبيرة جدًا، اختار صورة أصغر.');return}
+    compress(f).then(function(d){setPhoto(d,'')}).catch(function(){setPhoto(null,'مقدرناش نقرأ الصورة، جرّب صورة تانية.')});
+  });
+  function setPhoto(d,m){photo=d;$('e-photo').textContent=m||'';$('prev').classList.toggle('on',!!d);$('drop').style.display=d?'none':'flex';if(d)$('prevImg').src=d;else $('idFile').value=''}
+  $('rePick').onclick=function(){setPhoto(null,'');$('idFile').click()};
+
+  // ======== التحقق والتنقل ========
+  function err(id,m,fieldId){$('e-'+id).textContent=m||'';var f=$(fieldId||id);if(f&&f.tagName)f.classList.toggle('bad',!!m);return !m}
+  var rules=[
+    function(){
+      var v=$('fullName').value.trim(),ok=err('fullName',NAME_TEST.test(v)?'اكتب الاسم بالحروف العربية فقط.':v.split(/\s+/).length<2?'اكتب اسمك بالكامل (اسمين على الأقل).':'');
+      var a=err('sub',val('sub')?'':'اختر المادة.','x'),b=err('year',val('year')?'':'اختر السنة الدراسية.','x'),c=err('edu',val('edu')?'':'اختر نوع التعليم.','x');
+      return ok&&a&&b&&c;
+    },
+    function(){return online?true:err('loc',val('loc')?'':'اختر السنتر.','x')},
+    function(){
+      var ok=err('ph',phRe.test($('ph').value)?'':'الرقم لازم 11 رقم ويبدأ بـ 01.');
+      var p=phRe.test($('pp').value)?($('pp').value===$('ph').value?'رقم ولي الأمر لازم يختلف عن رقمك.':''):'الرقم لازم 11 رقم ويبدأ بـ 01.';
+      ok=err('pp',p)&&ok;ok=err('gov',govVal?'':'اختر المحافظة من القائمة.')&&ok;return ok;
+    },
+    function(){if(!photo){$('e-photo').textContent='ارفع صورة بطاقة الرقم القومي للمتابعة.';return false}return true},
+    function(){return true}
+  ];
+  var cur=0,steps=document.querySelectorAll('.step'),sts=document.querySelectorAll('.st');
+  var nextLbl=['التالي','التالي','التالي','مراجعة الحجز'];
+  function show(n){
+    cur=n;
+    steps.forEach(function(el,i){el.classList.toggle('on',i===n)});
+    sts.forEach(function(s,i){s.classList.toggle('on',i<n);s.classList.toggle('cur',i===n)});
+    $('fill').style.width='calc((100% - 96px) * '+(n/4)+')';
+    $('back').hidden=n===0;
+    $('next').textContent=nextLbl[n]||'';
+    $('next').style.display=n===4?'none':'';
+    $('send').style.display=n===4?'inline-flex':'none';
+    if(n===4)summary();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  $('next').onclick=function(){if(rules[cur]()){buzz(12);show(cur+1)}else{buzz([30,40,30]);var b=document.querySelector('.step.on .msg:not(:empty)');if(b&&b.scrollIntoView)b.scrollIntoView({block:'center',behavior:'smooth'})}};
+  $('back').onclick=function(){show(cur-1)};
+  document.querySelectorAll('input[type=text],input[type=tel]').forEach(function(i){if(i.id==='gov')return;i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(cur<4)$('next').click()}})});
+
+  function bookType(){return online?'أونلاين':'سنتر - '+val('loc')}
+  function fullAddr(){var d=$('addr').value.trim();return govVal+(d?' - '+d:'')}
+  function summary(){
+    var rows=[['الاسم',$('fullName').value.trim()],['المادة',val('sub')],['السنة الدراسية',val('year')],['نوع التعليم',val('edu')],['نوع الحجز',bookType()],['رقم الهاتف',$('ph').value],['رقم ولي الأمر',$('pp').value],['العنوان',fullAddr()],['صورة البطاقة','تم رفعها ✓']];
+    $('sum').innerHTML=rows.map(function(r){return '<div class="r"><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>'}).join('');
+  }
+
+  // ======== مسودة (بدون هاتف/عنوان/صورة) ========
+  var KEY='chem-draft-v2';
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),n:$('fullName').value,s:val('sub'),y:val('year'),e:val('edu'),b:val('bk'),l:val('loc'),g:govVal}))}catch(e){}}
+  function clearDraft(){try{localStorage.removeItem(KEY)}catch(e){}}
+  function restore(){
+    var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+    if(!d)return;if(!d.t||Date.now()-d.t>CFG.TTL){clearDraft();return}
+    $('fullName').value=(d.n||'').replace(NAME_BAD,'');
+    if(d.g&&GOVS.indexOf(d.g)>-1){govVal=d.g;gIn.value=d.g;setGood()}
+    [['sub',d.s],['year',d.y],['edu',d.e],['bk',d.b],['loc',d.l]].forEach(function(p){if(!p[1])return;document.querySelectorAll('input[name="'+p[0]+'"]').forEach(function(r){if(r.value===p[1])r.checked=true})});
+    applySub();bk();greet();
+  }
+  restore();
+  $('form').addEventListener('input',save);$('form').addEventListener('change',save);
+
+  // ======== التسجيل على السيرفر ========
+  var reqKey=uuid(),submitting=false,rec=null;
+  function post(body){return fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+  $('form').addEventListener('submit',async function(e){
+    e.preventDefault();if(cur!==4||submitting)return;
+    if(!$('agree').checked){err('submit','لازم توافق على الإقرار قبل التأكيد.','x');return}
+    err('submit','','x');
+    submitting=true;var b=$('send');b.disabled=true;$('sendTxt').innerHTML='<span class="spin"></span> جارٍ تأكيد الحجز...';
+    var base={action:'create',key:reqKey,name:$('fullName').value.trim(),sub:val('sub'),year:val('year'),edu:val('edu'),bk:val('bk'),loc:online?'':val('loc'),ph:$('ph').value,pp:$('pp').value,gov:govVal,addr:$('addr').value.trim(),photo:photo};
+    var out=null,errMsg='';
+    try{
+      if(DEMO){out={id:makeId(),status:'demo',at:new Date().toISOString()}}
+      else for(var t=0;t<3&&!out;t++){
+        var id=makeId(),res=await post(Object.assign({id:id},base));
+        if(res.ok)out={id:res.id||id,status:'confirmed',at:res.at||new Date().toISOString()};
+        else if(res.error==='dup')continue;
+        else{errMsg=res.message||'تعذّر إتمام الحجز، راجع البيانات وجرّب تاني.';break}
+      }
+    }catch(ex){errMsg='تعذّر الاتصال بالسيرفر. اتأكد من الإنترنت وجرّب تاني (بياناتك محفوظة).'}
+    submitting=false;b.disabled=false;$('sendTxt').textContent='تأكيد الحجز وإصدار التذكرة';
+    if(!out){err('submit',errMsg||'حصلت مشكلة، جرّب تاني.','x');return}
+    rec={id:out.id,status:out.status,at:out.at,name:base.name,sub:base.sub,year:base.year,edu:base.edu,online:online,loc:base.loc};
+    try{localStorage.setItem('chem-last-ticket',JSON.stringify(rec))}catch(e){}
+    clearDraft();buzz([20,40,20]);showDone();
+  });
+
+  // ======== التذكرة ========
+  function verifyUrl(id){return location.origin+location.pathname+'?v='+id}
+  function qrUrl(url){try{var q=qrcode(0,'M');q.addData(url);q.make();return q.createDataURL(6,0)}catch(e){return ''}}
+  function fmtDate(iso){try{return new Date(iso).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}catch(e){return ''}}
+  function showDone(){
+    var r=rec,qr=qrUrl(verifyUrl(r.id));
+    var rows=[['الاسم',r.name],['المادة',r.sub],['السنة الدراسية',r.year],['نوع التعليم',r.edu],['نوع الحجز',r.online?'أونلاين':'سنتر - '+r.loc]];
+    $('doneBox').innerHTML='<svg class="tick" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M25 41l10 10 21-22"/></svg>'+
+      '<h2>'+(r.status==='demo'?'تم إنشاء التذكرة (تجريبي)':'تم تأكيد حجزك')+'</h2>'+
+      '<p class="sub" style="margin-top:2px">'+(r.online?'هيوصلك رابط الحصة على واتساب قبل الموعد.':'اعرض التذكرة عند دخول الحصة في السنتر.')+'</p>'+
+      '<div class="idbox"><small>رقم الحجز</small><code id="idc">'+esc(r.id)+'</code></div><div><button type="button" class="copy" id="cp">نسخ الرقم</button></div>'+
+      (r.status==='demo'?'<div class="demo">وضع تجريبي: الحجز ما اتسجّلش على السيرفر، والتذكرة مش صالحة للدخول. حط رابط Apps Script في الإعدادات.</div>':'')+
+      '<div class="dgrid"><div class="sum">'+rows.map(function(x){return '<div class="r"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>'+(qr?'<div class="qr"><img src="'+qr+'" alt="QR للتحقق من الحجز"></div>':'')+'</div>'+
+      '<div class="acts"><button type="button" class="btn pri ok-btn" id="dl"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="dlTxt">تحميل التذكرة PDF</span></button>'+
+      '<button type="button" class="btn ghost" id="shr">مشاركة على واتساب</button>'+
+      '<button type="button" class="btn ghost" id="prt">طباعة التذكرة</button>'+
+      '<button type="button" class="btn ghost" id="nw">حجز جديد</button></div>'+
+      '<ul class="tips"><li>احتفظ بالتذكرة على موبايلك أو اطبعها.</li><li>التذكرة شخصية ومينفعش تتداول.</li><li>رقم الحجز بيتأكد من الـ QR أو من صفحة التحقق.</li></ul>';
+    $('cp').onclick=function(){try{navigator.clipboard.writeText(r.id);this.textContent='تم النسخ ✓'}catch(e){}};
+    $('dl').onclick=function(){download(false)};
+    $('shr').onclick=function(){download(true)};
+    $('prt').onclick=printTicket;
+    $('nw').onclick=resetAll;
+    $('goLast').hidden=true;
+    view('vDone');
+  }
+  function fillStage(r){
+    var isC=!r.online,demo=r.status==='demo',url=verifyUrl(r.id),qr=qrUrl(url);
+    $('pdfStage').innerHTML=
+      '<div class="p-head"><div><div class="b1">د. أحمد عماد</div><div class="b2">كيمياء وعلوم متكاملة · دفعة 2027</div></div><div class="t">'+(isC?'تذكرة دخول الحصة':'تأكيد حجز أونلاين')+'<small>'+(isC?'Class Entry Ticket':'Online Booking Confirmation')+'</small></div></div>'+
+      '<div class="p-body"><div class="p-id"><div><small>رقم الحجز</small><code>'+esc(r.id)+'</code></div>'+(qr?'<img src="'+qr+'" alt="">':'')+'</div>'+
+      '<div class="p-grid"><div class="full"><small>اسم الطالب</small><b>'+esc(r.name)+'</b></div><div><small>المادة</small><b>'+esc(r.sub)+'</b></div><div><small>السنة الدراسية</small><b>'+esc(r.year)+'</b></div><div><small>نوع التعليم</small><b>'+esc(r.edu)+'</b></div><div><small>نوع الحجز</small><b>'+(isC?'سنتر - '+esc(r.loc):'أونلاين')+'</b></div></div>'+
+      '<div class="p-st"><div class="stamp'+(demo?' demo2':'')+'">'+(demo?'نسخة تجريبية':'حجز مؤكد ✓')+'</div><span>تاريخ الإصدار: '+fmtDate(r.at)+'</span></div>'+
+      '<ul class="p-notes">'+(isC?'<li>أظهر هذه التذكرة (مطبوعة أو على الموبايل) عند دخول الحصة.</li><li>للتحقق من صحة الحجز: امسح رمز QR أو أدخل رقم الحجز في صفحة التحقق.</li><li>التذكرة شخصية ولا يجوز تداولها.</li>':'<li>سيتم إرسال رابط الحصة على واتساب قبل الموعد.</li><li>للتحقق من صحة الحجز: امسح رمز QR أو أدخل رقم الحجز في صفحة التحقق.</li><li>احتفظ برقم الحجز للتواصل معنا.</li>')+'</ul></div>'+
+      '<div class="p-foot"><span>تذكرة إلكترونية صادرة من نظام الحجز</span><span>'+esc(url)+'</span></div>';
+  }
+  function fileName(){return 'Ticket-'+rec.id+'.pdf'}
+  async function makePdf(){
+    if(!window.html2canvas||!window.jspdf)throw new Error('libs');
+    fillStage(rec);
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    var cv=await html2canvas($('pdfStage'),{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+    var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+    pdf.addImage(cv.toDataURL('image/jpeg',.93),'JPEG',0,0,210,297);
+    return pdf;
+  }
+  async function download(share){
+    var btn=share?$('shr'):$('dl'),old=btn.innerHTML;btn.disabled=true;btn.textContent='جارٍ تجهيز الملف...';
+    try{
+      var pdf=await makePdf();
+      if(share){
+        var f=new File([pdf.output('blob')],fileName(),{type:'application/pdf'});
+        if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'تذكرة الحجز',text:'رقم الحجز: '+rec.id});}
+        else{pdf.save(fileName());window.open('https://wa.me/'+CFG.WA+'?text='+encodeURIComponent('تأكيد حجز - '+rec.name+'\nرقم الحجز: '+rec.id+'\nرابط التحقق: '+verifyUrl(rec.id)),'_blank')}
+      }else pdf.save(fileName());
+    }catch(ex){if(!ex||ex.name!=='AbortError'){alert('تعذّر إنشاء ملف PDF هنا. هنفتحلك صفحة الطباعة، اختار "حفظ كـ PDF".');printTicket()}}
+    btn.disabled=false;btn.innerHTML=old;
+  }
+  function printTicket(){fillStage(rec);document.body.classList.add('printing');setTimeout(function(){window.print()},150);window.addEventListener('afterprint',function(){document.body.classList.remove('printing')},{once:true})}
+  function resetAll(){
+    document.getElementById('form').reset();govVal='';setGood();gIn.value='';setPhoto(null,'');$('bk0').checked=true;
+    applySub();bk();greet();mark('ph');mark('pp');reqKey=uuid();rec=null;show(0);view('vForm');lastBtn();
+  }
+
+  // ======== التحقق من الحجز (QR / يدوي) ========
+  var vid=$('vid');
+  vid.addEventListener('input',function(){var v=this.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');this.value=v});
+  function wait(){$('vres').innerHTML='<div class="vbox wait">جارٍ التحقق...</div>'}
+  function runVerify(){
+    var id=vid.value.trim().toUpperCase();
+    if(!validId(id)){$('vres').innerHTML='<div class="vbox bad2"><div class="vhead">✕ رقم غير صحيح</div>راجع كتابة الرقم، وده شكله: '+CFG.PREFIX+'-XXXXXX</div>';return}
+    if(DEMO){$('vres').innerHTML='<div class="vbox wait">التحقق محتاج رابط السيرفر (Apps Script) في الإعدادات.</div>';return}
+    wait();
+    fetch(CFG.API+(CFG.API.indexOf('?')>-1?'&':'?')+'action=verify&v='+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(j){
+      if(!j.ok||!j.found){$('vres').innerHTML='<div class="vbox bad2"><div class="vhead">✕ الحجز غير موجود</div>الرقم '+esc(id)+' مش مسجّل عندنا.</div>';return}
+      var rows=[['الاسم',j.name],['المادة',j.sub],['السنة الدراسية',j.year],['نوع التعليم',j.edu],['نوع الحجز',j.bk==='سنتر'?'سنتر - '+j.loc:'أونلاين'],['تاريخ الحجز',fmtDate(j.at)]];
+      $('vres').innerHTML='<div class="vbox good"><div class="vhead">✓ حجز صالح</div><div class="sum" style="background:#fff">'+rows.map(function(x){return '<div class="r"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>'+(j.visits?'<div class="hint">عدد مرات الحضور المسجّلة: '+j.visits+(j.last?' · آخر حضور: '+esc(j.last):'')+'</div>':'')+'</div>'+
+        '<details class="staff"><summary>تسجيل حضور (للمشرف)</summary><div class="row"><input type="password" id="pin" placeholder="رمز المشرف" autocomplete="off" aria-label="رمز المشرف"><button type="button" class="btn pri" id="ci" style="flex:none">تسجيل</button></div><div class="msg" id="cim"></div></details>';
+      $('ci').onclick=function(){
+        var m=$('cim');m.style.color='var(--mut)';m.textContent='جارٍ التسجيل...';
+        post({action:'checkin',id:id,pin:$('pin').value}).then(function(x){
+          if(x.ok){m.style.color='var(--acc2)';m.textContent='تم تسجيل الحضور ✓ (المرة رقم '+x.visits+')'}
+          else{m.style.color='var(--err)';m.textContent=x.error==='pin'?'الرمز غير صحيح.':'تعذّر التسجيل.'}
+        }).catch(function(){m.style.color='var(--err)';m.textContent='تعذّر الاتصال بالسيرفر.'});
+      };
+    }).catch(function(){$('vres').innerHTML='<div class="vbox bad2"><div class="vhead">تعذّر الاتصال</div>اتأكد من الإنترنت وجرّب تاني.</div>'});
+  }
+  $('vgo').onclick=runVerify;
+  vid.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();runVerify()}});
+  $('goVerify').onclick=function(){$('vres').innerHTML='';view('vVerify');vid.focus()};
+  function lastBtn(){var l=null;try{l=JSON.parse(localStorage.getItem('chem-last-ticket')||'null')}catch(e){}$('goLast').hidden=!l;return l}
+  $('goLast').onclick=function(){var l=lastBtn();if(l){rec=l;showDone()}};
+  lastBtn();
+
+  // ======== بداية ========
+  show(0);
+  var qv=new URLSearchParams(location.search).get('v');
+  if(qv){vid.value=qv.toUpperCase();view('vVerify');runVerify()}
+})();
+</script>
+</body>
+</html>
