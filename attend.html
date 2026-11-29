@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>حضور د. أحمد عماد — للمشرفين</title>
+<meta name="theme-color" content="#0b141a">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#0b141a;--card:#111d24;--card2:#202c33;--line:#2a3942;--txt:#e9edef;--mut:#8696a0;
+  --acc:#00a884;--acc2:#005c4b;--bad:#e5534b;--warn:#f0a92f;--field:#1b262d;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:'Cairo',system-ui,Tahoma,sans-serif;line-height:1.6;
+  display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none}
+button,input{font:inherit}
+header{background:#111d24;border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+header .ttl{flex:1;min-width:0}
+header b{display:block;font-size:16px;font-weight:800}
+header small{display:block;font-size:12px;color:var(--mut)}
+.badge{background:var(--acc2);color:#d8fff4;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px}
+main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 26px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:11px;padding:10px 4px;font-weight:700;font-size:13px}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#04211a}
+.pane{display:none}
+.pane.on{display:block}
+.gate{padding:26px 6px;text-align:center}
+.gate h2{font-size:19px;margin-bottom:6px}
+.gate p{color:var(--mut);font-size:13px;margin-bottom:16px}
+.gate input{width:100%;max-width:320px;font-size:20px;letter-spacing:5px;text-align:center;padding:13px;border-radius:12px;
+  border:1px solid var(--line);background:var(--field);color:var(--txt)}
+.gate button{width:100%;max-width:320px;margin-top:12px;padding:13px;border:0;border-radius:12px;background:var(--acc);color:#04211a;font-weight:800;font-size:16px}
+.err{color:var(--bad);font-size:13px;font-weight:700;margin-top:10px;min-height:18px}
+.cam{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.cam video{width:100%;height:100%;object-fit:cover;display:none}
+.cam.on video{display:block}
+.cam .ph{color:var(--mut);font-size:13px;text-align:center;padding:18px}
+.cam .frame{position:absolute;inset:14%;border:2px solid rgba(0,168,132,.85);border-radius:14px;pointer-events:none;display:none}
+.cam.on .frame{display:block}
+.cam .laser{position:absolute;left:14%;right:14%;height:2px;background:linear-gradient(90deg,transparent,#00a884,transparent);animation:scan 2.2s linear infinite;display:none}
+.cam.on .laser{display:block}
+@keyframes scan{0%{top:16%}100%{top:84%}}
+.row{display:flex;gap:8px;margin-top:12px}
+.row button{flex:1;border:0;border-radius:11px;padding:12px;font-weight:800;font-size:14px}
+.btn{background:var(--acc);color:#04211a}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.manual{display:flex;gap:8px;margin-top:12px}
+.manual input{flex:1;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--field);color:var(--txt);font-size:15px;direction:ltr;text-align:center;letter-spacing:1px}
+.manual button{border:0;border-radius:11px;padding:0 16px;background:var(--acc);color:#04211a;font-weight:800}
+h3{font-size:14px;color:var(--mut);margin:18px 0 8px;font-weight:700}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.item .ic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+.ic.ok{background:rgba(0,168,132,.16);color:var(--acc)}
+.ic.bad{background:rgba(229,83,75,.16);color:var(--bad)}
+.item .tx{flex:1;min-width:0}
+.item b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item small{display:block;font-size:12px;color:var(--mut)}
+.item time{font-size:11px;color:var(--mut);direction:ltr}
+.code{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.code .lb{font-size:12px;color:var(--mut)}
+.code .val{direction:ltr;font-size:22px;font-weight:800;letter-spacing:1px;margin:6px 0 10px;unicode-bidi:isolate}
+.code img{width:min(78vw,300px);height:auto;image-rendering:pixelated;background:#fff;border-radius:10px;padding:8px}
+.code .url{direction:ltr;font-size:10px;color:var(--mut);word-break:break-all;margin-top:8px}
+.hint{font-size:12px;color:var(--mut);line-height:1.9;margin-top:10px}
+.result{position:fixed;inset:0;background:rgba(4,10,14,.72);display:none;align-items:center;justify-content:center;padding:22px;z-index:50}
+.result.on{display:flex}
+.result .card{background:var(--card);border-radius:20px;padding:24px 20px;width:100%;max-width:360px;text-align:center;border:2px solid var(--line)}
+.result.ok .card{border-color:var(--acc)}
+.result.bad .card{border-color:var(--bad)}
+.result.wait .card{border-color:var(--line)}
+.result.wait .big{color:var(--mut)}
+.result .big{font-size:52px;line-height:1;margin-bottom:10px}
+.result.ok .big{color:var(--acc)}
+.result.bad .big{color:var(--bad)}
+.result h2{font-size:20px;margin-bottom:6px}
+.result .nm{font-size:17px;font-weight:800;margin:8px 0 2px}
+.result .gr{font-size:13px;color:var(--mut)}
+.result .ms{font-size:13px;margin-top:10px;color:var(--txt)}
+.result button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:12px;background:var(--card2);color:var(--txt);font-weight:800}
+.empty{color:var(--mut);font-size:13px;text-align:center;padding:18px}
+.gsel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.gsel button{white-space:nowrap;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}
+.gsel button.on{background:var(--acc);border-color:var(--acc);color:#04211a}
+.datenav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.datenav button{width:40px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:18px;font-weight:800}
+.datenav div{flex:1;text-align:center;font-size:13px;font-weight:700}
+.stats{display:flex;gap:8px;margin-bottom:10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center}
+.stat b{display:block;font-size:17px;font-weight:800}
+.stat small{font-size:11px;color:var(--mut)}
+.stat.ok b{color:var(--acc)}
+.stat.bad b{color:var(--bad)}
+.chips{display:flex;gap:6px;margin-bottom:10px}
+.chips button{flex:1;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:9px;padding:7px;font-size:12px;font-weight:700}
+.chips button.on{background:var(--acc2);border-color:var(--acc);color:#d8fff4}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.st .l1{display:flex;align-items:center;gap:8px}
+.st .l1 b{flex:1;font-size:14px;font-weight:700}
+.abs{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;background:rgba(240,169,47,.15);color:var(--warn)}
+.abs.big{background:rgba(229,83,75,.16);color:var(--bad)}
+.abs.none{background:rgba(0,168,132,.14);color:var(--acc)}
+.st .l2{font-size:11px;color:var(--mut);margin-top:4px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.st .l2 a{color:#8ab4f8;text-decoration:none;direction:ltr;unicode-bidi:isolate}
+.st .acts{display:flex;gap:6px;margin-top:9px}
+.st .acts button{flex:1;border:0;border-radius:8px;padding:9px 4px;font-size:12px;font-weight:800;background:var(--card2);color:var(--txt)}
+.st .acts button.p{background:var(--acc);color:#04211a}
+.st .acts button.a{background:rgba(229,83,75,.18);color:#ff9c96}
+.st .acts button.w{flex:0 0 42px}
+.st .acts button:disabled{opacity:.4}
+.foot{font-size:11px;color:var(--mut);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl"><b>حضور د. أحمد عماد</b><small id="sub">لوحة المشرفين</small></div>
+  <span class="badge" id="cnt">—</span>
+</header>
+
+<main>
+  <section class="gate" id="gate">
+    <h2>رمز المشرف</h2>
+    <p>الصفحة دي للمشرفين بس. اكتب رمز المشرف اللي حددته في Apps Script.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+    <button id="pinGo" type="button">دخول</button>
+    <div class="err" id="gateErr"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tabs">
+      <button type="button" data-tab="scan" class="on">مسح QR</button>
+      <button type="button" data-tab="groups">المجموعات</button>
+      <button type="button" data-tab="online">كود الأونلاين</button>
+      <button type="button" data-tab="today">النهارده</button>
+    </div>
+
+    <div class="pane on" id="pane-scan">
+      <div class="cam" id="cam">
+        <video id="video" playsinline muted autoplay></video>
+        <div class="frame"></div><div class="laser"></div>
+        <div class="ph" id="camPh">الكاميرا مقفولة<br><small>دوس "تشغيل الكاميرا" ووجّهها على QR التذكرة</small></div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn" id="camBtn">تشغيل الكاميرا</button>
+        <button type="button" class="btn ghost" id="camStop" hidden>إيقاف</button>
+      </div>
+      <div class="manual">
+        <input id="manual" placeholder="CH27-XXXXXX" autocomplete="off" spellcheck="false">
+        <button type="button" id="manualGo">تسجيل</button>
+      </div>
+      <div class="hint">لو الكاميرا مش شغالة، اكتب رقم الحجز اللي على التذكرة وسجّل الحضور.</div>
+      <h3>آخر المسحات</h3>
+      <div id="recent"><div class="empty">لسه مفيش مسحات.</div></div>
+    </div>
+
+    <div class="pane" id="pane-groups">
+      <div class="gsel" id="gsel"></div>
+      <div class="datenav">
+        <button type="button" id="dPrev" aria-label="اليوم السابق">‹</button>
+        <div id="dLabel">—</div>
+        <button type="button" id="dNext" aria-label="اليوم التالي">›</button>
+      </div>
+      <div class="stats" id="gStats"></div>
+      <div class="chips" id="gFilter">
+        <button type="button" data-f="all" class="on">الكل</button>
+        <button type="button" data-f="absent">الغائبين</button>
+        <button type="button" data-f="present">الحاضرين</button>
+      </div>
+      <div id="gList"><div class="empty">اختار مجموعة.</div></div>
+      <div class="hint">الغياب بيتحسب من حصص الشهر اللي فيها تسجيل للمجموعة، ومن تاريخ حجز الطالب. تقدر تسجل غياب أو تصححه لحاضر في أي وقت.</div>
+    </div>
+
+    <div class="pane" id="pane-online">
+      <div class="code" id="codeBox"><div class="empty">بجيب الكود…</div></div>
+      <div class="row"><button type="button" class="btn" id="newCode">كود جديد</button><button type="button" class="btn ghost" id="copyLink">انسخ الرابط</button></div>
+      <div class="hint">اعرض الـ QR ده في الحصة الأونلاين، أو ابعت الرابط في الجروب. الطالب بيمسحه، بيكتب رقم حجزه، وحضوره بيتسجل لوحده. الكود بيتغير كل يوم.</div>
+    </div>
+
+    <div class="pane" id="pane-today">
+      <div class="row"><button type="button" class="btn ghost" id="reloadToday">تحديث</button></div>
+      <div id="todayList"><div class="empty">بجيب حضور النهارده…</div></div>
+    </div>
+
+    <div class="foot">نفس شيت Booking 2028 · نفس الـ Apps Script</div>
+  </section>
+</main>
+
+<div class="result" id="result">
+  <div class="card">
+    <div class="big" id="rIcon">✓</div>
+    <h2 id="rTitle">تم تسجيل الحضور</h2>
+    <div class="nm" id="rName"></div>
+    <div class="gr" id="rGroup"></div>
+    <div class="ms" id="rMsg"></div>
+    <button type="button" id="rClose">تمام</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  // ======== الإعدادات ========
+  var CFG={
+    API:"https://script.google.com/macros/s/AKfycbxK0JFeoRCUEAJpGv2oUIW0HhNIkC66YJNNmJGmrpbMws1LpMIfbcdIF2P_H67ui2aJ1g/exec",
+    // صفحة الحجز اللي الطالب بيتحوّل لها لما يمسح كود الأونلاين
+    BOOKING:"https://dr-omda.github.io/test/"
+  };
+  var PREFIX='CH27';
+  var ID_RE=new RegExp(PREFIX+'-[2-9A-HJ-NP-Z]{5}[2-9A-HJ-NP-Z]');
+
+  function $(i){return document.getElementById(i)}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function pad(n){return (n<10?'0':'')+n}
+  function clock(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
+  function arDate(iso){try{return new Date(String(iso)+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}catch(e){return String(iso||'')}}
+  function buzz(p){try{navigator.vibrate&&navigator.vibrate(p||[18])}catch(e){}}
+
+  var PIN='';
+  try{PIN=sessionStorage.getItem('chem-staff')||''}catch(e){}
+  function setPin(p){PIN=p;try{p?sessionStorage.setItem('chem-staff',p):sessionStorage.removeItem('chem-staff')}catch(e){}}
+
+  function post(body){
+    return fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+      .then(function(r){return r.json()});
+  }
+
+  // ======== البوابة ========
+  function showApp(){
+    $('gate').hidden=true;$('app').hidden=false;
+    $('sub').textContent='لوحة المشرفين · '+new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+    loadToday();loadSession();
+  }
+  function gateFail(msg){
+    setPin('');PIN='';
+    $('gate').hidden=false;$('app').hidden=true;
+    $('gateErr').textContent=msg||'';
+  }
+  function tryPin(){
+    var v=String($('pin').value||'').trim();
+    if(!v)return;
+    $('gateErr').textContent='';
+    setPin(v);
+    post({action:'attendanceList',pin:v}).then(function(j){
+      if(j&&j.ok){showApp();return}
+      if(j&&j.error==='pin')return gateFail('الرمز غلط، جرّب تاني.');
+      if(j&&j.error==='nopin')return gateFail('لازم تحدد رمز المشرف في Apps Script الأول (setPin).');
+      if(j&&j.error==='locked')return gateFail('محاولات كتير غلط. جرّب بعد ساعة.');
+      gateFail('تعذّر الاتصال بالسيرفر. اتأكد من الإنترنت.');
+    }).catch(function(){gateFail('تعذّر الاتصال بالسيرفر.')});
+  }
+  $('pinGo').addEventListener('click',tryPin);
+  $('pin').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tryPin()}});
+
+  // ======== التابات ========
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+      ['scan','groups','online','today'].forEach(function(k){$('pane-'+k).classList.toggle('on',k===b.dataset.tab)});
+      if(b.dataset.tab==='today')loadToday();
+      if(b.dataset.tab==='groups')loadGroup();
+      if(b.dataset.tab==='online'&&!LAST_CODE)loadSession();
+      if(b.dataset.tab!=='scan')stopCam();
+    });
+  });
+
+  // ======== نتيجة المسح ========
+  var rTimer=null;
+  function result(kind,title,name,group,msg){
+    var r=$('result');
+    r.className='result on '+(kind==='ok'?'ok':kind==='wait'?'wait':'bad');
+    $('rIcon').textContent=kind==='ok'?'✓':kind==='wait'?'…':'✕';
+    $('rTitle').textContent=title;
+    $('rName').textContent=name||'';
+    $('rGroup').textContent=group||'';
+    $('rMsg').textContent=msg||'';
+    clearTimeout(rTimer);
+    rTimer=setTimeout(hideResult,kind==='wait'?8000:kind==='ok'?2600:4200);
+  }
+  function hideResult(){$('result').classList.remove('on')}
+  $('rClose').addEventListener('click',hideResult);
+  $('result').addEventListener('click',function(e){if(e.target===this)hideResult()});
+
+  // ======== المسح ========
+  var RECENT=[];
+  function addRecent(ok,name,sub){
+    RECENT.unshift({ok:ok,name:name,sub:sub,t:clock()});
+    if(RECENT.length>12)RECENT.pop();
+    $('recent').innerHTML=RECENT.map(function(x){
+      return '<div class="item"><span class="ic '+(x.ok?'ok':'bad')+'">'+(x.ok?'✓':'✕')+'</span>'+
+        '<span class="tx"><b>'+esc(x.name)+'</b><small>'+esc(x.sub)+'</small></span><time>'+esc(x.t)+'</time></div>';
+    }).join('');
+  }
+
+  function handleId(id){
+    id=String(id||'').toUpperCase();
+    if(!ID_RE.test(id)){result('bad','رقم غير صحيح','','','الرقم لازم يكون شكله '+PREFIX+'-XXXXXX.');buzz([40,60,40]);return}
+    result('wait','بيسجل…','','','');
+    post({action:'scan',pin:PIN,id:id}).then(function(j){
+      if(j&&j.ok){
+        var s=j.student||{};
+        result('ok',j.dup?'الحضور مسجل قبل كده':'تم تسجيل الحضور',s.name,s.group||'',
+          j.dup?'الطالب ده متسجل النهارده بالفعل.':'المرة رقم '+(j.visits||1)+' · '+clock());
+        addRecent(true,s.name,(j.dup?'مسجل قبل كده · ':'')+(s.group||''));
+        buzz([15]);beep(true);
+      }else{
+        var st=(j&&j.student)||{};
+        var msg=(j&&j.message)||'تعذّر تسجيل الحضور.';
+        result('bad',(j&&j.error==='pending')?'الحجز معلق':(j&&j.error==='month')?'شهر مختلف':(j&&j.error==='notfound')?'مفيش حجز':'مشكلة',
+          st.name||'',st.group||'',msg);
+        addRecent(false,st.name||'—',msg);
+        buzz([40,60,40]);beep(false);
+      }
+    }).catch(function(){
+      result('bad','مفيش اتصال','','','اتأكد من الإنترنت وجرّب تاني.');
+    });
+  }
+  function handleText(text){
+    text=String(text||'').trim();
+    if(/[?&]s=/.test(text)){
+      result('bad','ده كود أونلاين','','','ده QR الحصة الأونلاين، مش تذكرة طالب.');
+      return;
+    }
+    var m=ID_RE.exec(text.toUpperCase());
+    if(m){handleId(m[0]);return}
+    result('bad','QR مش مفهوم','','','مش لاقي رقم حجز في الكود ده.');
+  }
+
+  $('manualGo').addEventListener('click',function(){
+    var v=$('manual').value;$('manual').value='';
+    handleId(String(v).trim().toUpperCase().replace(/[^A-Z0-9-]/g,''));
+  });
+  $('manual').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('manualGo').click()}});
+
+  // ======== الكاميرا ========
+  var stream=null,loopId=null,lastScan=0,paused=false,cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  function camOn(){return !!stream}
+  function startCam(){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      result('bad','الكاميرا مش متاحة','','','افتح الصفحة على HTTPS، أو استخدم الرقم تحت.');return;
+    }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})
+      .then(function(s){
+        stream=s;
+        var v=$('video');v.srcObject=s;v.play();
+        $('cam').classList.add('on');$('camPh').style.display='none';
+        $('camBtn').hidden=true;$('camStop').hidden=false;
+        loop();
+      })
+      .catch(function(err){
+        result('bad','مفيش صلاحية كاميرا','','','اسمح بالكاميرا من إعدادات المتصفح، أو سجّل بالرقم تحت.');
+      });
+  }
+  function stopCam(){
+    if(loopId){cancelAnimationFrame(loopId);loopId=null}
+    if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+    $('cam').classList.remove('on');$('camPh').style.display='';
+    $('camBtn').hidden=false;$('camStop').hidden=true;
+  }
+  function loop(){
+    loopId=requestAnimationFrame(loop);
+    var v=$('video');
+    if(!stream||!v.videoWidth)return;
+    var now=Date.now();
+    if(paused||now-lastScan<350)return;
+    lastScan=now;
+    var w=Math.min(v.videoWidth,640),h=Math.round(v.videoHeight*(w/v.videoWidth));
+    cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);
+    var dec=(typeof jsQR==='function')?jsQR:(window.jsQR&&window.jsQR.default);
+    if(typeof dec!=='function')return;
+    var img=cx.getImageData(0,0,w,h);
+    var code=dec(img.data,w,h,{inversionAttempts:'dontInvert'});
+    if(code&&code.data){
+      paused=true;
+      handleText(code.data);
+      setTimeout(function(){paused=false},1800);
+    }
+  }
+  $('camBtn').addEventListener('click',startCam);
+  $('camStop').addEventListener('click',stopCam);
+
+  // ======== صوت قصير ========
+  var actx=null;
+  function beep(ok){
+    try{
+      actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type='sine';o.frequency.value=ok?880:300;
+      g.gain.value=.08;o.connect(g);g.connect(actx.destination);
+      o.start();o.stop(actx.currentTime+(ok?.12:.22));
+    }catch(e){}
+  }
+
+
+  // ======== المجموعات: حضور وغياب ========
+  var GROUPS=['أولى ثانوي سنتر','أولى ثانوي أونلاين','تانية ثانوي سنتر','تانية ثانوي أونلاين','تالتة ثانوي سنتر','تالتة ثانوي أونلاين'];
+  var GR={group:'',date:'',filter:'all',data:null};
+  function isoToday(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function shiftDate(k){
+    var p=GR.date.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);
+    d.setDate(d.getDate()+k);
+    GR.date=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    loadGroup();
+  }
+  function groupChips(){
+    $('gsel').innerHTML='<button type="button" data-g="" class="'+(GR.group===''?'on':'')+'">كل المجموعات</button>'+
+      GROUPS.map(function(g){return '<button type="button" data-g="'+esc(g)+'" class="'+(GR.group===g?'on':'')+'">'+esc(g)+'</button>'}).join('');
+  }
+  function loadGroup(){
+    if(!GR.date)GR.date=isoToday();
+    groupChips();
+    $('dLabel').textContent=arDate(GR.date);
+    var box=$('gList');
+    box.innerHTML='<div class="empty">بجيب البيانات…</div>';
+    post({action:'groupReport',pin:PIN,month:GR.date.slice(0,7),group:GR.group,date:GR.date}).then(function(j){
+      if(!j||!j.ok){
+        if(j&&j.error==='pin'){gateFail('الرمز غلط.');return}
+        box.innerHTML='<div class="empty">تعذّر تحميل البيانات.</div>';return;
+      }
+      GR.data=j;renderGroup();
+    }).catch(function(){box.innerHTML='<div class="empty">تعذّر الاتصال بالسيرفر.</div>'});
+  }
+  function renderGroup(){
+    var d=GR.data;if(!d)return;
+    var c=d.counts;
+    $('gStats').innerHTML=
+      '<div class="stat"><b>'+c.total+'</b><small>طالب</small></div>'+
+      '<div class="stat ok"><b>'+c.presentOnDate+'</b><small>حاضر</small></div>'+
+      '<div class="stat bad"><b>'+c.absentOnDate+'</b><small>غايب</small></div>'+
+      '<div class="stat"><b>'+d.sessions+'</b><small>حصص الشهر</small></div>';
+    var rows=d.students.filter(function(x){
+      if(GR.filter==='absent')return x.state!=='present';
+      if(GR.filter==='present')return x.state==='present';
+      return true;
+    });
+    if(!rows.length){
+      $('gList').innerHTML='<div class="empty">'+(d.students.length?'مفيش حد في الفلتر ده.':'مفيش طلاب مؤكدين في المجموعة دي للشهر ده.')+'</div>';
+      return;
+    }
+    $('gList').innerHTML=rows.map(function(x){
+      var ab=x.absences;
+      var word=ab===1?'غياب مرة':ab===2?'غياب مرتين':ab<=10?('غياب '+ab+' مرات'):('غياب '+ab+' مرة');
+      var badge=ab?('<span class="abs'+(ab>=3?' big':'')+'">'+word+'</span>'):'<span class="abs none">منتظم</span>';
+      var st=x.state==='present'?'حاضر':x.state==='absent'?'غايب':'مش متسجل';
+      return '<div class="st"><div class="l1"><b>'+esc(x.name)+'</b>'+badge+'</div>'+
+        '<div class="l2"><span>'+esc(st)+' · حاضر '+x.present+'</span>'+
+        (x.ph?'<a href="tel:'+esc(x.ph)+'">الطالب '+esc(x.ph)+'</a>':'')+
+        (x.pp?'<a href="tel:'+esc(x.pp)+'">ولي الأمر '+esc(x.pp)+'</a>':'')+'</div>'+
+        '<div class="acts">'+
+          '<button type="button" class="p" data-do="present" data-id="'+esc(x.id)+'" '+(x.state==='present'?'disabled':'')+'>حضور</button>'+
+          '<button type="button" class="a" data-do="absent" data-id="'+esc(x.id)+'" '+(x.state==='absent'?'disabled':'')+'>غياب</button>'+
+          (x.pp?'<button type="button" class="w" data-do="wa" data-ph="'+esc(x.pp)+'" aria-label="واتساب ولي الأمر">واتس</button>':'')+
+        '</div></div>';
+    }).join('');
+  }
+  function markFromGroup(id,status,btn){
+    if(btn){btn.disabled=true}
+    post({action:'mark',pin:PIN,id:id,date:GR.date,status:status}).then(function(j){
+      if(j&&j.ok){loadGroup();loadToday();}
+      else{result('bad','تعذّر التسجيل','','',(j&&j.message)||'حاول تاني.');if(btn)btn.disabled=false}
+    }).catch(function(){result('bad','مفيش اتصال','','','اتأكد من الإنترنت.');if(btn)btn.disabled=false});
+  }
+  $('gsel').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    GR.group=b.dataset.g||'';loadGroup();
+  });
+  $('gFilter').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    GR.filter=b.dataset.f;
+    [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});
+    renderGroup();
+  });
+  $('gList').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var d=b.dataset.do;
+    if(d==='wa'){window.open('https://wa.me/20'+String(b.dataset.ph||'').slice(1),'_blank');return}
+    if(d==='present'||d==='absent'){markFromGroup(b.dataset.id,d==='present'?'حاضر':'غياب',b);return}
+  });
+  $('dPrev').addEventListener('click',function(){shiftDate(-1)});
+  $('dNext').addEventListener('click',function(){shiftDate(1)});
+
+  // ======== كود الأونلاين ========
+  var LAST_CODE=null;
+  function qrUrl(u){try{var q=qrcode(0,'M');q.addData(u);q.make();return q.createDataURL(6,0)}catch(e){return ''}}
+  function linkFor(code){var base=CFG.BOOKING||(location.origin+location.pathname.replace(/[^/]*$/,''));return base+(base.indexOf('?')>-1?'&':'?')+'s='+encodeURIComponent(code)}
+  function renderCode(c){
+    LAST_CODE=c;
+    $('codeBox').innerHTML='<div class="lb">كود حضور الأونلاين · '+esc(arDate(c.date))+'</div>'+
+      '<div class="val">'+esc(c.code)+'</div>'+
+      (c.qr?'<img src="'+c.qr+'" alt="QR">':'')+
+      '<div class="url">'+esc(c.url)+'</div>';
+  }
+  function loadSession(){
+    $('codeBox').innerHTML='<div class="empty">بجيب الكود…</div>';
+    post({action:'session',pin:PIN}).then(function(j){
+      if(!j||!j.ok){$('codeBox').innerHTML='<div class="empty">'+(j&&j.error==='pin'?'الرمز غلط.':'تعذّر جلب الكود.')+'</div>';return}
+      renderCode({code:j.code,date:j.date,url:linkFor(j.code),qr:qrUrl(linkFor(j.code))});
+    }).catch(function(){$('codeBox').innerHTML='<div class="empty">تعذّر الاتصال بالسيرفر.</div>'});
+  }
+  $('newCode').addEventListener('click',loadSession);
+  $('copyLink').addEventListener('click',function(){
+    if(!LAST_CODE)return;
+    var u=LAST_CODE.url;
+    if(navigator.share){navigator.share({text:u}).catch(function(){});return}
+    try{navigator.clipboard.writeText(u);this.textContent='اتنسخ ✓';var b=this;setTimeout(function(){b.textContent='انسخ الرابط'},1500)}catch(e){}
+  });
+
+  // ======== حضور النهارده ========
+  function loadToday(){
+    var box=$('todayList');
+    post({action:'attendanceList',pin:PIN}).then(function(j){
+      if(!j||!j.ok){
+        if(j&&j.error==='pin'){gateFail('الرمز غلط.');return}
+        box.innerHTML='<div class="empty">تعذّر تحميل الحضور.</div>';return;
+      }
+      $('cnt').textContent=j.count+' حضور';
+      if(!j.rows.length){box.innerHTML='<div class="empty">مفيش حضور متسجل النهارده.</div>';return}
+      box.innerHTML='<h3>'+esc(arDate(j.date))+' · '+j.count+' طالب</h3>'+j.rows.map(function(r){
+        return '<div class="item"><span class="ic ok">✓</span><span class="tx"><b>'+esc(r.name)+'</b><small>'+esc(r.group||'')+' · '+esc(r.method||'')+'</small></span></div>';
+      }).join('');
+    }).catch(function(){box.innerHTML='<div class="empty">تعذّر الاتصال بالسيرفر.</div>'});
+  }
+  $('reloadToday').addEventListener('click',loadToday);
+
+  // ======== بداية ========
+  if(PIN){
+    post({action:'attendanceList',pin:PIN}).then(function(j){
+      if(j&&j.ok)showApp(); else {$('pin').value='';$('gateErr').textContent=(j&&j.error==='pin')?'الرمز القديم مش شغال، اكتبه تاني.':'';}
+    }).catch(function(){});
+  }
+  // خطاف للاختبار بس (مش بيأثر على الاستخدام العادي)
+  window.__attendTest=function(text){handleText(text)};
+})();
+</script>
+</body>
+</html>
